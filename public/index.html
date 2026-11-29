@@ -199,6 +199,9 @@
   .service-num { font-size: 11px; color: var(--light); font-weight: 500; letter-spacing: 0.08em; margin-bottom: 1rem; }
   .service-name { font-family: var(--serif); font-size: 20px; margin-bottom: 0.75rem; }
   .service-desc { font-size: 13px; color: var(--mid); line-height: 1.65; font-weight: 300; }
+  .service-link { display: inline-block; margin-top: 0.85rem; font-size: 13px; font-weight: 500; color: var(--accent); text-decoration: none; }
+  .service-link::after { content: ' →'; }
+  .service-link:hover { text-decoration: underline; }
 
   /* GALLERY */
   .gallery-section { background: var(--cream); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 5rem 2rem; }
@@ -315,13 +318,8 @@
   footer { padding: 1.5rem 2rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; max-width: 1100px; margin: 0 auto; }
   footer p { font-size: 12px; color: var(--light); }
 
-  @media (max-width: 768px) {
-    .hero { grid-template-columns: 1fr; gap: 2.5rem; min-height: auto; padding: 3rem 1.5rem; }
-    .hero-visual { order: -1; }
-    .services-grid { grid-template-columns: 1fr; }
-    .pm-wrapper { grid-template-columns: 1fr; padding: 2.5rem 1.75rem; gap: 2.5rem; }
-    .process-grid { grid-template-columns: 1fr 1fr; }
-    .process-grid::before { display: none; }
+  /* Collapse the nav into the menu button once the full link row no longer fits. */
+  @media (max-width: 1180px) {
     .nav-toggle { display: block; }
     .nav-links {
       display: none; position: absolute; top: 60px; left: 0; right: 0;
@@ -334,6 +332,14 @@
     .nav-links a { display: block; padding: 12px 2px; font-size: 15px; border-bottom: 1px solid var(--border); }
     .nav-links li:last-child a { border-bottom: 0; }
     .nav-cta { display: inline-block; margin-top: 10px; text-align: center; }
+  }
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; gap: 2.5rem; min-height: auto; padding: 3rem 1.5rem; }
+    .hero-visual { order: -1; }
+    .services-grid { grid-template-columns: 1fr; }
+    .pm-wrapper { grid-template-columns: 1fr; padding: 2.5rem 1.75rem; gap: 2.5rem; }
+    .process-grid { grid-template-columns: 1fr 1fr; }
+    .process-grid::before { display: none; }
     .ba-grid { grid-template-columns: 1fr; }
     .about-grid { grid-template-columns: 1fr; }
     .photo-grid { grid-template-columns: repeat(2, 1fr); }
@@ -354,6 +360,7 @@
   </button>
   <ul class="nav-links">
     <li><a href="#services">Services</a></li>
+    <li><a href="door-restoration.html">Exterior Doors</a></li>
     <li><a href="pricing.html">Pricing</a></li>
     <li><a href="/faqs">FAQ</a></li>
     <li><a href="#gallery">Gallery</a></li>
@@ -430,7 +437,7 @@
     <p class="section-subtitle">Not general painting. Every job starts with fixing what's broken before any paint is applied.</p>
   </div>
   <div class="services-grid">
-    <div class="service-item"><div class="service-num">01</div><div class="service-name">Door restoration</div><p class="service-desc">Crack filling, hole repair, height shaving for new flooring, wood putty, and a factory-smooth enamel finish using our horizontal suspension technique.</p></div>
+    <div class="service-item"><div class="service-num">01</div><div class="service-name">Door restoration</div><p class="service-desc">Crack filling, hole repair, height shaving for new flooring, wood putty, and a factory-smooth enamel finish using our horizontal suspension technique.</p><a href="door-restoration.html" class="service-link">Exterior wood doors: our 6-stage restoration</a></div>
     <div class="service-item"><div class="service-num">02</div><div class="service-name">Drywall repair</div><p class="service-desc">From small dents and dings to full section replacement. Seamless repair — no visible seams or edges after paint.</p></div>
     <div class="service-item"><div class="service-num">03</div><div class="service-name">Trim & baseboard</div><p class="service-desc">Clean, precise enamel finish on all interior trim, baseboards, and door casings. The detail work that makes a room look truly finished.</p></div>
     <div class="service-item"><div class="service-num">04</div><div class="service-name">Ceiling painting</div><p class="service-desc">Clean flat finish ceilings — the detail most painters rush through. We take the time to do it right.</p></div>
@@ -465,6 +472,23 @@
           <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
           Follow on Facebook
         </a>
+      </div>
+    </div>
+
+    <div class="ba-grid">
+      <div class="ba-pair">
+        <div class="ba-images">
+          <div class="ba-img-wrap"><img src="lesson-double-door-before.jpg" alt="Weathered double wood entry doors before restoration" loading="lazy" style="object-position: center 40%;"><span class="ba-label">Before</span></div>
+          <div class="ba-img-wrap"><img src="lesson-double-door-finished.jpg" alt="Double wood entry doors after bare-wood restoration and spar urethane" loading="lazy" style="object-position: center 40%;"><span class="ba-label">After</span></div>
+        </div>
+        <div class="ba-caption"><h4>Exterior double entry doors</h4><p>Stripped to bare wood and finished with 3 coats of spar urethane — <a href="door-restoration.html" style="color:var(--accent);">see the process</a></p></div>
+      </div>
+      <div class="ba-pair">
+        <div class="ba-images">
+          <div class="ba-img-wrap"><img src="exterior-door-closeup-before.jpg" alt="Close-up of a door panel with peeling clear coat and gray UV weathering" loading="lazy" style="object-position: center 75%;"><span class="ba-label">Before</span></div>
+          <div class="ba-img-wrap"><img src="exterior-door-closeup-raw.jpg" alt="Close-up of the same door panel stripped and cleaned to even raw wood" loading="lazy"><span class="ba-label">Raw wood</span></div>
+        </div>
+        <div class="ba-caption"><h4>Up close: UV damage to clean wood</h4><p>Failed clear coat and weather stains removed before any finish goes on</p></div>
       </div>
     </div>
 
@@ -629,6 +653,7 @@
         <select id="cf-service">
           <option value="" disabled selected>Select a service…</option>
           <option>Door restoration &amp; refinishing</option>
+          <option>Exterior wood door restoration</option>
           <option>Drywall repair</option>
           <option>Interior painting — walls</option>
           <option>Trim, baseboard &amp; ceiling painting</option>

@@ -1,7 +1,7 @@
 // Canonical business identity for schema.org JSON-LD.
 // This is the single source of truth for the PaintingContractor node.
 // Server-rendered pages import BUSINESS_LD_SCRIPT; static HTML files
-// (public/index.html, public/lessons.html) inline the identical block —
+// (public/index.html, public/lessons.html, public/door-restoration.html) inline the identical block —
 // regenerate them with `node server/business-schema.js` if this changes.
 
 export const BUSINESS_LD = {

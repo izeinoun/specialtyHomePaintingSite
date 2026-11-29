@@ -196,6 +196,15 @@
   .lesson-figure img { width: 100%; height: auto; display: block; }
   .lesson-figure figcaption { font-size: 12.5px; color: var(--mid); line-height: 1.6; font-weight: 300; max-width: 460px; margin-top: 0.85rem; padding-left: 0.85rem; border-left: 1px solid var(--border); }
 
+  /* THREE-STAGE FIGURE */
+  .lesson-trio { margin: 2.25rem 0 2.5rem; }
+  .trio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .trio-item { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: var(--cream); }
+  .trio-item img { width: 100%; height: auto; display: block; }
+  .trio-label { position: absolute; bottom: 8px; left: 8px; background: rgba(28,28,26,0.75); color: #fff; font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 8px; border-radius: 100px; }
+  .lesson-trio figcaption { font-size: 12.5px; color: var(--mid); line-height: 1.6; font-weight: 300; margin-top: 0.85rem; padding-left: 0.85rem; border-left: 1px solid var(--border); }
+  .lesson p a { color: var(--accent); }
+
   /* CTA */
   .lessons-cta { background: var(--cream); border-top: 1px solid var(--border); padding: 4rem 2rem; text-align: center; }
   .lessons-cta h2 { font-family: var(--serif); font-size: clamp(26px, 3.5vw, 36px); letter-spacing: -0.02em; margin-bottom: 0.75rem; }
@@ -206,7 +215,8 @@
   footer { padding: 1.5rem 2rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; max-width: 1100px; margin: 0 auto; }
   footer p { font-size: 12px; color: var(--light); }
 
-  @media (max-width: 768px) {
+  /* Collapse the nav into the menu button once the full link row no longer fits. */
+  @media (max-width: 1180px) {
     .nav-toggle { display: block; }
     .nav-links {
       display: none; position: absolute; top: 60px; left: 0; right: 0;
@@ -219,10 +229,13 @@
     .nav-links a { display: block; padding: 12px 2px; font-size: 15px; border-bottom: 1px solid var(--border); }
     .nav-links li:last-child a { border-bottom: 0; }
     .nav-cta { display: inline-block; margin-top: 10px; text-align: center; }
+  }
+  @media (max-width: 768px) {
     .page-head { padding: 3rem 1.5rem 2rem; }
     .stories { padding: 0 1.5rem 3rem; }
     .lesson { padding: 2.5rem 0; }
     .lessons-cta { padding: 3rem 1.5rem; }
+    .trio-grid { grid-template-columns: 1fr; max-width: 420px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -239,6 +252,7 @@
   </button>
   <ul class="nav-links">
     <li><a href="index.html#services">Services</a></li>
+    <li><a href="door-restoration.html">Exterior Doors</a></li>
     <li><a href="pricing.html">Pricing</a></li>
     <li><a href="/faqs">FAQ</a></li>
     <li><a href="index.html#gallery">Gallery</a></li>
@@ -263,6 +277,48 @@
        To add a new story, copy an <article class="lesson"> block
        and paste it at the top (newest first).
        ============================================================ -->
+
+  <!-- ============================================================
+       STORY 04 — Double Mahogany Entry Doors, Bare-Wood Restoration
+       ============================================================ -->
+  <article class="lesson">
+    <div class="lesson-meta">
+      <span class="tag">Exterior wood doors</span>
+      <span class="dot"></span>
+      <span>November 2026</span>
+    </div>
+
+    <h2>Double Entry Doors: The Finish Only Shows What the Prep Left Behind</h2>
+
+    <p class="lead">These solid wood double entry doors had lost their clear coat to the Florida sun. The finish was peeling, and the grain had gone blotchy and dark, with gray weathering along the rails and around the panels.</p>
+
+    <p>It is tempting to scuff a door like this and put a fresh coat on top. That only seals the damage in. A clear finish hides nothing, so every stain left in the wood shows through the new coat and the failing layer underneath keeps peeling.</p>
+
+    <figure class="lesson-trio">
+      <div class="trio-grid">
+        <div class="trio-item"><img src="lesson-double-door-before.jpg" alt="Weathered double wood entry doors with peeling clear coat and dark, blotchy grain" loading="lazy" width="1200" height="1593"><span class="trio-label">Before</span></div>
+        <div class="trio-item"><img src="lesson-double-door-raw.jpg" alt="The same double doors stripped and cleaned back to pale, even raw wood" loading="lazy" width="1200" height="1593"><span class="trio-label">Raw wood</span></div>
+        <div class="trio-item"><img src="lesson-double-door-finished.jpg" alt="The double doors finished in clear spar urethane with warm, glowing grain" loading="lazy" width="1200" height="1593"><span class="trio-label">Finished</span></div>
+      </div>
+      <figcaption>Left to right: as found, stripped and cleaned to raw wood, and finished with spar urethane.</figcaption>
+    </figure>
+
+    <h3>Getting Back to Raw Wood</h3>
+
+    <p>The doors stayed hung and locked the whole time. I masked the hardware, weatherstripping, threshold, and all twelve glass panes, then scuffed through the old coating and chemically stripped both slabs down to bare wood.</p>
+
+    <p>The slow part was the detail work: scrubbing residue out of the grain, cleaning every glass corner and molding groove by hand, and treating the dark weather stains with a wood brightener until the color came back even. The middle photo is the result. No stain, no color added, just clean wood.</p>
+
+    <p>After progressive sanding, the doors got three coats of marine-grade, UV-blocking spar urethane, with a light scuff sand between coats.</p>
+
+    <div class="takeaway">
+      <div class="takeaway-label">The lesson</div>
+      <p>The urethane didn't create that finish. It revealed the wood I uncovered. On a clear-coated door, the real work happens before the first coat goes on.</p>
+    </div>
+
+    <p>Curious about the full process? See our <a href="door-restoration.html">6-stage exterior door restoration</a>.</p>
+
+  </article>
 
   <!-- STORY 03 — Painting doors horizontally -->
   <article class="lesson">

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Internal tool: not linked from the site, not indexed, no analytics. -->
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FDFCFA">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SHP Quote">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<title>Walkthrough Quote — SHP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #F7F4EF;
+    --warm-white: #FDFCFA;
+    --charcoal: #1C1C1A;
+    --mid: #6B6860;
+    --light: #B8B4AC;
+    --accent: #2A5C3F;
+    --accent-light: #EAF2ED;
+    --border: rgba(28,28,26,0.10);
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+    --bar-h: 132px;
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--sans); background: var(--cream); color: var(--charcoal); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom) + 16px); }
+  button, input { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .wrap { max-width: 520px; margin: 0 auto; padding: 16px; }
+
+  header { display: flex; align-items: center; gap: 10px; padding: 8px 0 16px; }
+  header img { width: 32px; height: 32px; display: block; }
+  header h1 { font-family: var(--serif); font-size: 22px; font-weight: 400; line-height: 1.1; }
+  header .sub { font-size: 12px; color: var(--mid); }
+  .internal-tag { margin-left: auto; font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); border: 1px solid var(--border); border-radius: 100px; padding: 3px 8px; background: var(--warm-white); }
+
+  .card { background: var(--warm-white); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+  .card-title { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+  .link-btn { background: none; border: none; font-size: 12px; color: var(--accent); text-transform: none; letter-spacing: 0; cursor: pointer; padding: 4px; }
+
+  /* INPUTS */
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .field label { display: block; font-size: 12px; color: var(--mid); margin-bottom: 4px; }
+  .input-affix { display: flex; align-items: center; border: 1px solid var(--border); border-radius: 10px; background: var(--cream); padding: 0 12px; }
+  .input-affix:focus-within { border-color: var(--accent); }
+  .input-affix span { color: var(--mid); font-size: 15px; }
+  .input-affix input { border: none; background: transparent; width: 100%; padding: 12px 6px; font-size: 17px; outline: none; min-width: 0; }
+  .text-input { width: 100%; border: 1px solid var(--border); border-radius: 10px; background: var(--cream); padding: 12px; font-size: 16px; outline: none; }
+  .text-input:focus { border-color: var(--accent); }
+
+  /* SEGMENTED DOOR TOGGLE */
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg label { display: block; border: 1px solid var(--border); border-radius: 12px; padding: 12px; cursor: pointer; background: var(--cream); transition: background 0.15s, border-color 0.15s; min-height: 72px; }
+  .seg label strong { display: block; font-size: 15px; font-weight: 500; }
+  .seg label small { display: block; font-size: 12px; color: var(--mid); margin-top: 2px; }
+  .seg input:checked + label { border-color: var(--accent); background: var(--accent-light); box-shadow: inset 0 0 0 1px var(--accent); }
+  .seg input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* MODIFIERS */
+  .mods { display: flex; flex-direction: column; gap: 8px; }
+  .mod { display: grid; grid-template-columns: 26px 1fr auto; gap: 12px; align-items: start; border: 1px solid var(--border); border-radius: 12px; padding: 12px; cursor: pointer; background: var(--cream); transition: background 0.15s, border-color 0.15s; }
+  .mod input { width: 22px; height: 22px; margin-top: 1px; accent-color: var(--accent); cursor: pointer; }
+  .mod-name { font-size: 15px; font-weight: 500; line-height: 1.3; }
+  .mod-note { font-size: 12px; color: var(--mid); margin-top: 2px; line-height: 1.4; }
+  .mod-hrs { font-size: 13px; font-weight: 500; color: var(--accent); white-space: nowrap; padding-top: 1px; }
+  .mod:has(input:checked) { border-color: var(--accent); background: var(--accent-light); }
+
+  /* BREAKDOWN */
+  details.card summary { cursor: pointer; list-style: none; font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); display: flex; justify-content: space-between; }
+  details.card summary::-webkit-details-marker { display: none; }
+  details.card summary::after { content: 'Show'; text-transform: none; letter-spacing: 0; color: var(--accent); font-size: 12px; }
+  details.card[open] summary::after { content: 'Hide'; }
+  .breakdown { margin-top: 12px; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .breakdown div { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .breakdown div:last-child { border-bottom: none; font-weight: 500; }
+  .breakdown span:first-child { color: var(--mid); }
+
+  /* STICKY BAR */
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: var(--charcoal); color: #fff; padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 24px rgba(0,0,0,0.18); }
+  .bar-inner { max-width: 520px; margin: 0 auto; }
+  .bar-top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 12px; gap: 12px; }
+  .bar-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+  .bar-quote { font-family: var(--serif); font-size: 38px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .bar-hours { text-align: right; }
+  .bar-hours strong { display: block; font-size: 20px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .copy-btn { width: 100%; border: none; border-radius: 100px; background: var(--accent); color: #fff; font-size: 16px; font-weight: 500; padding: 14px; cursor: pointer; transition: background 0.15s; }
+  .copy-btn:active { background: #224c34; }
+  .copy-btn.done { background: #fff; color: var(--charcoal); }
+
+  .foot-note { font-size: 12px; color: var(--mid); text-align: center; padding: 8px 0 4px; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <img src="/favicon.png" alt="">
+    <div>
+      <h1>Walkthrough Quote</h1>
+      <div class="sub">Exterior solid wood door restoration</div>
+    </div>
+    <span class="internal-tag">Internal</span>
+  </header>
+
+  <section class="card" aria-labelledby="t-settings">
+    <div class="card-title" id="t-settings">Rates <button type="button" class="link-btn" id="resetBtn">Reset defaults</button></div>
+    <div class="field-row">
+      <div class="field">
+        <label for="rate">Hourly rate</label>
+        <div class="input-affix"><span>$</span><input id="rate" type="number" inputmode="decimal" min="0" step="1" value="50"><span>/hr</span></div>
+      </div>
+      <div class="field">
+        <label for="materials">Materials</label>
+        <div class="input-affix"><span>$</span><input id="materials" type="number" inputmode="decimal" min="0" step="1" value="95"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="t-config">
+    <div class="card-title" id="t-config">Door configuration</div>
+    <div class="seg" role="radiogroup" aria-labelledby="t-config">
+      <div>
+        <input type="radio" name="config" id="cfg-single" value="single" checked>
+        <label for="cfg-single"><strong>Single door</strong><small>1 slab · 8.0 hrs base</small></label>
+      </div>
+      <div>
+        <input type="radio" name="config" id="cfg-double" value="double">
+        <label for="cfg-double"><strong>Double doors</strong><small>2 slabs · 14.0 hrs base</small></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="t-mods">
+    <div class="card-title" id="t-mods">Walkthrough conditions</div>
+    <div class="mods" id="mods"></div>
+  </section>
+
+  <section class="card" aria-labelledby="t-cust">
+    <div class="card-title" id="t-cust">Customer (optional)</div>
+    <label for="custName" class="field" style="display:block;">
+      <span style="display:block;font-size:12px;color:var(--mid);margin-bottom:4px;">First name for the text message</span>
+      <input id="custName" class="text-input" type="text" autocomplete="off" autocapitalize="words" placeholder="e.g. Maria">
+    </label>
+  </section>
+
+  <details class="card">
+    <summary>Internal math</summary>
+    <div class="breakdown" id="breakdown"></div>
+  </details>
+
+  <p class="foot-note">The copied text shows the flat total only. Rates and buffer stay on this screen.</p>
+</div>
+
+<div class="bar" role="region" aria-label="Quote summary">
+  <div class="bar-inner">
+    <div class="bar-top">
+      <div>
+        <div class="bar-label">Customer quote</div>
+        <div class="bar-quote" id="quoteOut" aria-live="polite">$0</div>
+      </div>
+      <div class="bar-hours">
+        <div class="bar-label">Est. hours</div>
+        <strong id="hoursOut">0.0</strong>
+      </div>
+    </div>
+    <button type="button" class="copy-btn" id="copyBtn">Copy SMS Quote</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var DEFAULTS = { rate: 50, materials: 95 };
+  var BUFFER = 1.10;
+  var ROUND_TO = 25;
+
+  var CONFIGS = {
+    single: { hours: 8.0,  internal: 'Single door (1 slab)',  sms: 'Single exterior door (1 slab)' },
+    double: { hours: 14.0, internal: 'Double doors (2 slabs)', sms: 'Double exterior doors (2 slabs)' }
+  };
+
+  // name/note = what Issam sees; sms = customer-facing scope line.
+  var MODIFIERS = [
+    { id: 'peel',   hours: 4.5, name: 'Peeling clear coat / black UV grain spots', note: '80-grit scuff + chemical strip + oxalic wood brightener', sms: 'Removal of peeling clear coat and dark UV/weather stains (strip + wood brightener)' },
+    { id: 'glass',  hours: 2.5, name: 'Multi-lite glass grids',                     note: '6+ panes per door / 48+ glass corners',                   sms: 'Hand detailing of multi-lite glass grids and corners' },
+    { id: 'active', hours: 1.5, name: 'Active door / hardware stays installed',     note: 'Double-taped locksets + staged open-door edge curing',    sms: 'Door stays hung and locked during the work, hardware protected in place' },
+    { id: 'molding',hours: 2.0, name: 'Deep routed moldings / heavy profiles',      note: 'Extra brass-brush stripping + contour hand-sanding',      sms: 'Extra detailing on deep moldings and raised profiles' },
+    { id: 'frame',  hours: 2.5, name: 'Include exterior brickmould / jambs',        note: 'Strip, sand + 3-coat spar urethane on frame trim',        sms: 'Exterior brickmould and door jambs restored to match' }
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var rateEl = $('rate'), matEl = $('materials'), nameEl = $('custName');
+  var lastSms = '';
+
+  // ---- Build modifier list ----
+  var modsEl = $('mods');
+  MODIFIERS.forEach(function (m) {
+    var label = document.createElement('label');
+    label.className = 'mod';
+    label.innerHTML =
+      '<input type="checkbox" data-mod="' + m.id + '">' +
+      '<span><span class="mod-name"></span><span class="mod-note"></span></span>' +
+      '<span class="mod-hrs">+' + m.hours.toFixed(1) + ' hrs</span>';
+    label.querySelector('.mod-name').textContent = m.name;
+    label.querySelector('.mod-note').textContent = m.note;
+    label.querySelector('.mod-name').style.display = 'block';
+    label.querySelector('.mod-note').style.display = 'block';
+    modsEl.appendChild(label);
+  });
+
+  // ---- Persist rate + materials on this phone ----
+  function load() {
+    try {
+      var saved = JSON.parse(localStorage.getItem('shpWalkthroughRates') || 'null');
+      if (saved) {
+        if (isFinite(saved.rate)) rateEl.value = saved.rate;
+        if (isFinite(saved.materials)) matEl.value = saved.materials;
+      }
+    } catch (e) { /* storage unavailable: use defaults */ }
+  }
+  function save() {
+    try {
+      localStorage.setItem('shpWalkthroughRates', JSON.stringify({ rate: num(rateEl.value), materials: num(matEl.value) }));
+    } catch (e) { /* ignore */ }
+  }
+
+  function num(v) {
+    var n = parseFloat(v);
+    return isFinite(n) && n > 0 ? n : 0;
+  }
+  function money(n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 }); }
+  function money2(n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+
+  // ---- Core pricing ----
+  function calc() {
+    var configKey = document.querySelector('input[name="config"]:checked').value;
+    var config = CONFIGS[configKey];
+    var rate = num(rateEl.value);
+    var materials = num(matEl.value);
+
+    var checked = MODIFIERS.filter(function (m) {
+      return document.querySelector('input[data-mod="' + m.id + '"]').checked;
+    });
+    var modHours = checked.reduce(function (s, m) { return s + m.hours; }, 0);
+    var totalHours = config.hours + modHours;
+
+    var labor = totalHours * rate;
+    var raw = labor + materials;
+    // Round to cents before the ceiling so float noise (e.g. 1100.0000000002)
+    // can't bump an exact multiple of $25 up to the next step.
+    var buffered = Math.round(raw * BUFFER * 100) / 100;
+    var quote = Math.ceil(buffered / ROUND_TO) * ROUND_TO;
+
+    return { config: config, checked: checked, modHours: modHours, totalHours: totalHours,
+             rate: rate, materials: materials, labor: labor, raw: raw, buffered: buffered, quote: quote };
+  }
+
+  function buildSms(r) {
+    var first = nameEl.value.trim();
+    var lines = [];
+    lines.push((first ? 'Hi ' + first + ', thanks' : 'Hi, thanks') + ' for walking through your door with me today. Here is your flat-rate quote from Specialty Home Painting:');
+    lines.push('');
+    lines.push('Exterior wood door restoration: ' + r.config.sms);
+    lines.push('');
+    lines.push('Included:');
+    lines.push('• Full 6-stage bare-wood restoration: protect hardware and glass, strip to raw wood, deep-clean the grain, lift stains, progressive sanding, and 3 coats of marine-grade UV-blocking spar urethane');
+    r.checked.forEach(function (m) { lines.push('• ' + m.sms); });
+    lines.push('');
+    lines.push('Flat total investment: ' + money(r.quote) + ' (materials included)');
+    lines.push('');
+    lines.push('Questions, or ready to get on the schedule? Reply here or call (904) 514-7016.');
+    lines.push('Issam, Specialty Home Painting');
+    lines.push('specialtyhomepainting.com/door-restoration');
+    return lines.join('\n');
+  }
+
+  function render() {
+    var r = calc();
+    $('quoteOut').textContent = money(r.quote);
+    $('hoursOut').textContent = r.totalHours.toFixed(1);
+
+    var rows = [
+      ['Base hours (' + r.config.internal + ')', r.config.hours.toFixed(1)],
+      ['Modifier hours', '+' + r.modHours.toFixed(1)],
+      ['Total hours', r.totalHours.toFixed(1)],
+      ['Labor (' + r.totalHours.toFixed(1) + ' × ' + money2(r.rate) + ')', money2(r.labor)],
+      ['Materials', money2(r.materials)],
+      ['Raw total', money2(r.raw)],
+      ['+10% risk & contingency', money2(r.buffered)],
+      ['Rounded up to $25', money(r.quote)]
+    ];
+    var b = $('breakdown');
+    b.textContent = '';
+    rows.forEach(function (row) {
+      var d = document.createElement('div');
+      var a = document.createElement('span'); a.textContent = row[0];
+      var c = document.createElement('span'); c.textContent = row[1];
+      d.appendChild(a); d.appendChild(c); b.appendChild(d);
+    });
+
+    lastSms = buildSms(r);
+    resetCopyBtn();
+  }
+
+  // ---- Clipboard ----
+  var copyBtn = $('copyBtn'), copyTimer = null;
+  function resetCopyBtn() {
+    clearTimeout(copyTimer);
+    copyBtn.classList.remove('done');
+    copyBtn.textContent = 'Copy SMS Quote';
+  }
+  function flashCopied(ok) {
+    copyBtn.classList.add('done');
+    copyBtn.textContent = ok ? 'Copied ✓ Paste into Messages' : 'Copy failed. Long-press to select.';
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(resetCopyBtn, 2500);
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  copyBtn.addEventListener('click', function () {
+    var text = lastSms;
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { flashCopied(true); },
+        function () { flashCopied(fallbackCopy(text)); });
+    } else {
+      flashCopied(fallbackCopy(text));
+    }
+  });
+
+  // ---- Wiring ----
+  document.addEventListener('input', function (e) {
+    if (e.target === rateEl || e.target === matEl) save();
+    render();
+  });
+  document.addEventListener('change', render);
+  $('resetBtn').addEventListener('click', function () {
+    rateEl.value = DEFAULTS.rate;
+    matEl.value = DEFAULTS.materials;
+    save();
+    render();
+  });
+
+  load();
+  render();
+
+  // Expose the pure math for testing in the console.
+  window.__shpQuote = { CONFIGS: CONFIGS, MODIFIERS: MODIFIERS, BUFFER: BUFFER, ROUND_TO: ROUND_TO };
+})();
+</script>
+</body>
+</html>
