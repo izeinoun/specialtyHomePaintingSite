@@ -13,6 +13,7 @@ import {
   INTERIOR_FRENCH_DOOR_RATES,
   EXTERIOR_DOOR_BASE,
   EXTERIOR_FRENCH_DOOR,
+  EXTERIOR_NATURAL_WOOD_DOOR,
   WINDOW_RATES,
   RAILING_RATES,
 } from './pricing.js';
@@ -40,6 +41,7 @@ export function renderPricingPage() {
   const ifrenchR = span(INTERIOR_FRENCH_DOOR_RATES);
   const edoorR = span(EXTERIOR_DOOR_BASE);
   const efrenchR = money(...EXTERIOR_FRENCH_DOOR);
+  const enaturalR = money(...EXTERIOR_NATURAL_WOOD_DOOR);
   const minR = fmt(MINIMUM);
 
   // Room matrix rows from ROOM_RATES
@@ -65,6 +67,7 @@ export function renderPricingPage() {
     ['Interior French door', ifrenchR + ' / door'],
     ['Front / exterior door restoration', edoorR + ' / door'],
     ['Front / exterior French door', efrenchR + ' / door'],
+    ['Natural-wood exterior door (strip, stain, spar urethane)', enaturalR + ' / door'],
     ['Banister / railing', span(RAILING_RATES)],
     ['Larger drywall repairs', '$75–$400'],
   ]
@@ -298,6 +301,10 @@ export function renderPricingPage() {
       <div class="price-line">${edoorR} per door</div>
       <p>A restoration and refinishing service — not simply a repaint. Pricing includes preparation, repair of minor surface damage, peeling-paint prep, priming, and two coats of alkyd enamel. Oversized doors, or doors with a sidelight, are generally toward the upper end. French / glass-panel front doors run ${efrenchR} for the detailed pane-by-pane work.</p>
       <p class="visit-note"><strong>Two visits are required</strong> because the enamel needs an overnight cure between coats. The return visit to rehang the door and reinstall the hardware is included in the price.</p>
+    </div>
+    <div class="highlight" style="margin-top:1.25rem">
+      <div class="price-line">${enaturalR} per door &mdash; natural &amp; stained wood</div>
+      <p>For wood entry doors with a stained or clear finish that has faded, peeled, or turned gray. The door is stripped to bare wood on-site (it stays hung and locks every night), weather stains are lifted from the grain, an optional exterior stain is applied, and three coats of marine-grade, UV-blocking spar urethane are built up and sanded between coats. Doors with glass lites, oversized doors, or sidelights land toward the top of the range. <a href="/door-restoration.html">See the six-stage process and before &amp; after photos</a>.</p>
     </div>
   </section>
 

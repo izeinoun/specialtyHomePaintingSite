@@ -25,7 +25,7 @@ const EXTRACTOR_SYSTEM = `You extract structured quote parameters from a convers
 What we can price (the catalog):
 - Interior rooms: size (small/medium/large) × condition (good/fair/bad), with optional ceiling, trim/baseboard, and crown-molding add-ons. Bedrooms are medium size unless stated. "No mention of ceiling/trim/crown" means not included (false).
 - Interior doors: condition (good/fair/bad); set french=true for French doors (doors with glass panes/panels/muntins) — they cost more.
-- Front / exterior doors (PAINTED finish): quantity, whether oversized, whether it has a sidelight, and french (French/glass-pane doors cost more).
+- Front / exterior doors: quantity, whether oversized, whether it has a sidelight, french (French/glass-pane doors cost more), and natural_wood. Set natural_wood=true when the customer wants a stained / clear / natural wood-grain finish (strip the wood door, bring back the grain, re-stain, varnish, spar urethane) rather than paint; otherwise false. If it's unclear whether an exterior door is painted or natural wood, ask.
 - Windows (woodwork + trim): condition (good/fair/bad).
 - Banisters / railings (handrail, balusters/spindles, newel posts): condition (good/fair/bad).
 
@@ -35,8 +35,8 @@ Rules:
 - ceiling, trim, crown, oversized, sidelight, french default to false; quantity defaults to 1.
 - Set french=true when the customer says "French door(s)" or describes a door with glass panes/panels/muntins/lites. Crown molding => the room's crown=true. "Window trim/casings/woodwork" => a windows entry. "Banister/railing/handrail/balusters/spindles/newel" => a railings entry.
 - IN THE CATALOG (always priceable — never out_of_scope, never talk_to_human): interior room painting, ceilings, trim/baseboards, crown molding, interior doors, front/exterior doors, French doors, windows (trim/woodwork), and banisters/railings. A generic "door restoration" or "interior painting" is IN the catalog — do not hand it off; just keep gathering (e.g. for doors, find out whether they're interior or front/exterior).
-- EXCEPTION — natural / stained wood exterior doors: if the customer wants to strip a wood door and bring back the wood grain, re-stain it, or apply a clear/stain/varnish/spar finish (not paint), that is bare-wood "stain-grade" restoration. Issam prices those per door after seeing the door or photos, so put it in out_of_scope with description "natural-wood exterior door stripping and refinishing (priced after a look or photos)" and do NOT also add it to exterior_doors. If they ask questions about it, still set user_question and answer_topics (e.g. "stain","exterior","warranty").
-- out_of_scope is ONLY for work we genuinely cannot price from that catalog: large drywall repair needing a photo, whole-house or exterior wall/siding painting, cabinets, shutters, popcorn-ceiling removal, natural-wood/stained door refinishing (see exception above), staining of anything else (decks, fences, cabinets), or clearly unusual requests. When unsure, prefer "gather" over out_of_scope.
+- Natural / stained wood exterior doors (strip, re-stain, clear coat) ARE in the catalog: add them to exterior_doors with natural_wood=true — never out_of_scope. Double entry doors = quantity 2. If they ask questions about it, still set user_question and answer_topics (e.g. "stain","exterior","warranty").
+- out_of_scope is ONLY for work we genuinely cannot price from that catalog: large drywall repair needing a photo, whole-house or exterior wall/siding painting, cabinets, shutters, popcorn-ceiling removal, staining of anything other than a wood door (decks, fences, cabinets), or clearly unusual requests. When unsure, prefer "gather" over out_of_scope.
 - intent:
   - "gather" — still collecting quote details (the default for any catalog work).
   - "answer" — the customer asked a question about our work, process, paint, doors, warranty, scheduling, etc.
@@ -97,12 +97,13 @@ const EXTRACTOR_SCHEMA = {
           items: {
             type: 'object',
             additionalProperties: false,
-            required: ['quantity', 'oversized', 'sidelight', 'french'],
+            required: ['quantity', 'oversized', 'sidelight', 'french', 'natural_wood'],
             properties: {
               quantity: { type: 'integer' },
               oversized: { type: 'boolean' },
               sidelight: { type: 'boolean' },
               french: { type: 'boolean' },
+              natural_wood: { type: 'boolean' },
             },
           },
         },
@@ -216,7 +217,10 @@ function okSituation(quote, userQuestion, kbText) {
   if (quote.minimum_applied) {
     extras.push('Mention plainly that our $350 minimum job charge applies, so the low end reflects that (no apology).');
   }
-  if (quote.has_door) {
+  if (quote.has_natural_wood_door) {
+    extras.push('Include one line noting the natural-wood door stays hung and locks every night; the work spans several days for stripping and three cured coats. Mention warranty terms are spelled out in the written estimate.');
+  }
+  if (quote.has_door && !quote.has_natural_wood_door) {
     extras.push('Include one line noting door refinishing spans two visits with an overnight cure between coats, and the return visit to rehang the door and reinstall hardware is included.');
   }
   return `<<INTERNAL>>

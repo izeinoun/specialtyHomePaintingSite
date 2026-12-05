@@ -139,7 +139,7 @@ The deposit covers materials and secures your date; the balance is only due afte
 * **On-site, not off-site:** exterior doors are refinished in place and stay hung the whole job, so the door still closes and locks every night. Hardware, weatherstripping, threshold, and glass are masked off.
 * **Stain and clear coat system:** an optional penetrating exterior stain can be applied to the bare wood to even out sun-bleached areas or deepen the color. Protection is three full coats of marine-grade, UV-blocking, water-based spar urethane, scuff-sanded between coats. Spar urethane flexes as wood swells and shrinks in Florida humidity.
 * **Before-and-after photos:** yes — the Exterior Doors page on our website shows a double entry door before, stripped to raw wood, and finished, and more photos are in the online portfolio.
-* **Price:** bare-wood restoration is priced per door after a free look or a few photos, since stripping time depends on how many failed coats there are, glass, and molding detail. You get one flat written price.
+* **Price:** natural-wood exterior door restoration typically runs **$1,000 to $1,200 per door**, covering the full strip, stain removal, sanding, optional stain, and all three clear coats. Doors with glass lites, oversized doors, or sidelights land toward the top of the range. After a free look or a few photos, you get one flat written price.
 * **Warranty:** warranty terms are spelled out in the written estimate.
 
 **Any clear finish in direct Florida sun wears over time** — a light refresh coat while the finish is still intact costs far less than stripping the door again.

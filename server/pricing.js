@@ -30,6 +30,9 @@ export const INTERIOR_FRENCH_DOOR_RATES = { good: [250, 320], fair: [340, 430], 
 export const EXTERIOR_DOOR_BASE = [500, 800];
 export const EXTERIOR_DOOR_TOP  = [650, 800]; // oversized or with a sidelight
 export const EXTERIOR_FRENCH_DOOR = [900, 1300];
+// Natural / stained wood exterior door: strip to bare wood, optional stain,
+// three coats of spar urethane (stain-grade, not painted), per door
+export const EXTERIOR_NATURAL_WOOD_DOOR = [1000, 1200];
 
 // Windows (woodwork + trim), per window: condition -> [low, high]
 export const WINDOW_RATES = { good: [60, 90], fair: [90, 140], bad: [150, 220] };
@@ -151,6 +154,7 @@ export function calculateQuote(params) {
   // All required fields present — build line items.
   const lineItems = [];
   let hasDoor = false;
+  let hasNaturalWoodDoor = false;
 
   rooms.forEach((r) => {
     const size = norm(r.size);
@@ -203,7 +207,13 @@ export function calculateQuote(params) {
     const top = Boolean(d && (d.oversized || d.sidelight));
 
     let low, high, note, description, detail;
-    if (french) {
+    if (d && d.natural_wood) {
+      hasNaturalWoodDoor = true;
+      [low, high] = EXTERIOR_NATURAL_WOOD_DOOR;
+      description = 'Exterior natural-wood door stripping & refinishing' + suf(n);
+      detail = 'On-site, door stays hung: full strip to bare wood, UV/water stain removal with wood brightener, 120–220 grit sanding, optional penetrating exterior stain, and three coats of marine-grade UV-blocking spar urethane, scuff-sanded between coats.';
+      if (top || french) note = 'Glass lites, oversized, or sidelight — toward the top of the range.';
+    } else if (french) {
       [low, high] = EXTERIOR_FRENCH_DOOR;
       description = 'Front / exterior French door restoration' + suf(n);
       detail = 'French-door restoration — surface + scratch repair, peeling-paint prep, priming, two coats of alkyd enamel, and detailed cut-in around every glass pane. Two visits (overnight cure); rehang and hardware included.';
@@ -261,5 +271,6 @@ export function calculateQuote(params) {
     total_low: totalLow,
     total_high: totalHigh,
     has_door: hasDoor,
+    has_natural_wood_door: hasNaturalWoodDoor,
   };
 }
