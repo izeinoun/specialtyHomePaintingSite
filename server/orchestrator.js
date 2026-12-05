@@ -25,7 +25,7 @@ const EXTRACTOR_SYSTEM = `You extract structured quote parameters from a convers
 What we can price (the catalog):
 - Interior rooms: size (small/medium/large) × condition (good/fair/bad), with optional ceiling, trim/baseboard, and crown-molding add-ons. Bedrooms are medium size unless stated. "No mention of ceiling/trim/crown" means not included (false).
 - Interior doors: condition (good/fair/bad); set french=true for French doors (doors with glass panes/panels/muntins) — they cost more.
-- Front / exterior doors: quantity, whether oversized, whether it has a sidelight, french (French/glass-pane doors cost more), and natural_wood. Set natural_wood=true when the customer wants a stained / clear / natural wood-grain finish (strip the wood door, bring back the grain, re-stain, varnish, spar urethane) rather than paint; otherwise false. If it's unclear whether an exterior door is painted or natural wood, ask.
+- Front / exterior doors: quantity, whether oversized, whether it has a sidelight, french (French/glass-pane doors cost more), natural_wood, and stain. Set natural_wood=true when the customer wants a stained / clear / natural wood-grain finish (strip the wood door, bring back the grain, re-stain, varnish, spar urethane) rather than paint; otherwise false. For natural_wood doors set stain=true only if they want stain/color applied under the clear coat ("re-stain", "darker", "new stain color"); a clear finish that just brings back the grain is stain=false; stain is always false for painted doors. If it's unclear whether an exterior door is painted or natural wood, ask.
 - Windows (woodwork + trim): condition (good/fair/bad).
 - Banisters / railings (handrail, balusters/spindles, newel posts): condition (good/fair/bad).
 
@@ -35,7 +35,7 @@ Rules:
 - ceiling, trim, crown, oversized, sidelight, french default to false; quantity defaults to 1.
 - Set french=true when the customer says "French door(s)" or describes a door with glass panes/panels/muntins/lites. Crown molding => the room's crown=true. "Window trim/casings/woodwork" => a windows entry. "Banister/railing/handrail/balusters/spindles/newel" => a railings entry.
 - IN THE CATALOG (always priceable — never out_of_scope, never talk_to_human): interior room painting, ceilings, trim/baseboards, crown molding, interior doors, front/exterior doors, French doors, windows (trim/woodwork), and banisters/railings. A generic "door restoration" or "interior painting" is IN the catalog — do not hand it off; just keep gathering (e.g. for doors, find out whether they're interior or front/exterior).
-- Natural / stained wood exterior doors (strip, re-stain, clear coat) ARE in the catalog: add them to exterior_doors with natural_wood=true — never out_of_scope. Double entry doors = quantity 2. If they ask questions about it, still set user_question and answer_topics (e.g. "stain","exterior","warranty").
+- Natural / stained wood exterior doors (strip, re-stain, clear coat) ARE in the catalog: add them to exterior_doors with natural_wood=true — never out_of_scope. Double entry doors = quantity 2 (priced per door). If they ask questions about it, still set user_question and answer_topics (e.g. "stain","exterior","warranty").
 - out_of_scope is ONLY for work we genuinely cannot price from that catalog: large drywall repair needing a photo, whole-house or exterior wall/siding painting, cabinets, shutters, popcorn-ceiling removal, staining of anything other than a wood door (decks, fences, cabinets), or clearly unusual requests. When unsure, prefer "gather" over out_of_scope.
 - intent:
   - "gather" — still collecting quote details (the default for any catalog work).
@@ -97,13 +97,14 @@ const EXTRACTOR_SCHEMA = {
           items: {
             type: 'object',
             additionalProperties: false,
-            required: ['quantity', 'oversized', 'sidelight', 'french', 'natural_wood'],
+            required: ['quantity', 'oversized', 'sidelight', 'french', 'natural_wood', 'stain'],
             properties: {
               quantity: { type: 'integer' },
               oversized: { type: 'boolean' },
               sidelight: { type: 'boolean' },
               french: { type: 'boolean' },
               natural_wood: { type: 'boolean' },
+              stain: { type: 'boolean' },
             },
           },
         },

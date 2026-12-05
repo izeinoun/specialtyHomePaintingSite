@@ -14,6 +14,7 @@ import {
   EXTERIOR_DOOR_BASE,
   EXTERIOR_FRENCH_DOOR,
   EXTERIOR_NATURAL_WOOD_DOOR,
+  EXTERIOR_STAIN_ADDON,
   WINDOW_RATES,
   RAILING_RATES,
 } from './pricing.js';
@@ -42,6 +43,8 @@ export function renderPricingPage() {
   const edoorR = span(EXTERIOR_DOOR_BASE);
   const efrenchR = money(...EXTERIOR_FRENCH_DOOR);
   const enaturalR = money(...EXTERIOR_NATURAL_WOOD_DOOR);
+  const edoubleR = money(EXTERIOR_NATURAL_WOOD_DOOR[0] * 2, EXTERIOR_NATURAL_WOOD_DOOR[1] * 2);
+  const estainR = '$' + EXTERIOR_STAIN_ADDON;
   const minR = fmt(MINIMUM);
 
   // Room matrix rows from ROOM_RATES
@@ -67,7 +70,8 @@ export function renderPricingPage() {
     ['Interior French door', ifrenchR + ' / door'],
     ['Front / exterior door restoration', edoorR + ' / door'],
     ['Front / exterior French door', efrenchR + ' / door'],
-    ['Natural-wood exterior door (strip, stain, spar urethane)', enaturalR + ' / door'],
+    ['Natural-wood exterior door (strip, sand, 3 clear coats)', enaturalR + ' / door'],
+    ['Stain under the clear coat', '+' + estainR + ' / door'],
     ['Banister / railing', span(RAILING_RATES)],
     ['Larger drywall repairs', '$75–$400'],
   ]
@@ -304,7 +308,7 @@ export function renderPricingPage() {
     </div>
     <div class="highlight" style="margin-top:1.25rem">
       <div class="price-line">${enaturalR} per door &mdash; natural &amp; stained wood</div>
-      <p>For wood entry doors with a stained or clear finish that has faded, peeled, or turned gray. The door is stripped to bare wood on-site (it stays hung and locks every night), weather stains are lifted from the grain, an optional exterior stain is applied, and three coats of marine-grade, UV-blocking spar urethane are built up and sanded between coats. Doors with glass lites, oversized doors, or sidelights land toward the top of the range. <a href="/door-restoration.html">See the six-stage process and before &amp; after photos</a>.</p>
+      <p>For wood entry doors with a stained or clear finish that has faded, peeled, or turned gray. The old finish is stripped to bare wood on-site (the door stays hung and locks every night), the wood is cleaned and sanded in several stages, and three coats of marine-grade, UV-blocking clear spar urethane are built up and sanded between coats. Simple fixes are included; more damage lands toward the top of the range. <strong>A double entry door with glass panes runs ${edoubleR}.</strong> Want stain under the clear coat? Add ${estainR} per door. <a href="/door-restoration.html">See the six-stage process and before &amp; after photos</a>.</p>
     </div>
   </section>
 
