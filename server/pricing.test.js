@@ -155,3 +155,22 @@ test('window missing condition -> need_info', () => {
   assert.equal(q.status, 'need_info');
   assert.ok(q.missing.some((m) => m.field === 'condition'));
 });
+
+test('natural-wood exterior door: $500–$600 per door, clear finish only', () => {
+  const q = calculateQuote({ exterior_doors: [{ natural_wood: true }] });
+  assert.equal(q.status, 'ok');
+  assert.equal(q.line_items.length, 1);
+  assert.equal(q.line_items[0].low, 500);
+  assert.equal(q.line_items[0].high, 600);
+  assert.equal(q.has_natural_wood_door, true);
+});
+
+test('natural-wood double door with glass: $1,000–$1,200, +$200 stain', () => {
+  const clear = calculateQuote({ exterior_doors: [{ natural_wood: true, quantity: 2, french: true }] });
+  assert.equal(clear.total_low, 1000);
+  assert.equal(clear.total_high, 1200);
+  const stained = calculateQuote({ exterior_doors: [{ natural_wood: true, quantity: 2, french: true, stain: true }] });
+  assert.equal(stained.line_items.length, 2);
+  assert.equal(stained.total_low, 1200);
+  assert.equal(stained.total_high, 1400);
+});
